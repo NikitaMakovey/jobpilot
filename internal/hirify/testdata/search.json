@@ -1,0 +1,162 @@
+{
+  "ok": true,
+  "data": [
+    {
+      "vacancy_id": 900001,
+      "title": "Senior Backend Engineer (Fleet Platform)",
+      "slug": "900001-senior-backend-engineer-fleet-platform",
+      "company_masked": false,
+      "can_apply_directly": false,
+      "skills": [
+        "python",
+        "go",
+        "c++",
+        "algorithms",
+        "distributed systems",
+        "data structures",
+        "scalability",
+        "robotics",
+        "object storage",
+        "fault tolerance",
+        "stream processing",
+        "on-call"
+      ],
+      "specializations": [
+        {
+          "code": "backend_dev",
+          "name": "Бэкенд",
+          "name_en": "Backend"
+        }
+      ],
+      "grades": [
+        "senior"
+      ],
+      "regions": [
+        {
+          "code": "netherlands",
+          "name": "Нидерланды",
+          "name_en": "Netherlands"
+        },
+        {
+          "code": "europe",
+          "name": "Европа",
+          "name_en": "Europe"
+        }
+      ],
+      "cities": [
+        "amsterdam",
+        "berlin",
+        "prague"
+      ],
+      "remote_type": "europe",
+      "work_format": [
+        "remote"
+      ],
+      "salary": null,
+      "vacancy_language": "en",
+      "english_level": "b2",
+      "has_applied": false,
+      "in_tracker": false
+    },
+    {
+      "vacancy_id": 900002,
+      "title": "Backend Engineer (Go, Payments)",
+      "slug": "900002-backend-engineer-go-payments",
+      "company_masked": true,
+      "can_apply_directly": true,
+      "skills": [
+        "go",
+        "sql",
+        "postgresql",
+        "kafka",
+        "rest api",
+        "prometheus",
+        "ci cd"
+      ],
+      "specializations": [
+        {
+          "code": "backend_dev",
+          "name": "Бэкенд",
+          "name_en": "Backend"
+        }
+      ],
+      "grades": [
+        "middle",
+        "senior"
+      ],
+      "regions": [
+        {
+          "code": "europe",
+          "name": "Европа",
+          "name_en": "Europe"
+        }
+      ],
+      "cities": [
+        "lisbon"
+      ],
+      "remote_type": "europe",
+      "work_format": [
+        "remote",
+        "hybrid"
+      ],
+      "salary": {
+        "from": 5000,
+        "to": 7000,
+        "currency": "EUR",
+        "period": "month"
+      },
+      "vacancy_language": "en",
+      "english_level": "b2",
+      "has_applied": false,
+      "in_tracker": false
+    },
+    {
+      "vacancy_id": 900003,
+      "title": "Senior Go Developer (Smart Greenhouses)",
+      "slug": "900003-senior-go-developer-smart-greenhouses",
+      "company_masked": false,
+      "can_apply_directly": false,
+      "skills": [
+        "grpc",
+        "go",
+        "kafka",
+        "docker",
+        "rest api",
+        "aws",
+        "mqtt",
+        "iot",
+        "oauth",
+        "backend development",
+        "timescaledb"
+      ],
+      "specializations": [
+        {
+          "code": "backend_dev",
+          "name": "Бэкенд",
+          "name_en": "Backend"
+        }
+      ],
+      "grades": [
+        "senior"
+      ],
+      "regions": [],
+      "cities": [],
+      "remote_type": "global",
+      "work_format": [
+        "remote"
+      ],
+      "salary": null,
+      "vacancy_language": "en",
+      "english_level": "c1",
+      "has_applied": false,
+      "in_tracker": false
+    }
+  ],
+  "meta": {
+    "page": 1,
+    "per_page": 3,
+    "total": 30,
+    "last_page": 10,
+    "mode": "compact"
+  }
+}

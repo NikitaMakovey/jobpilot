@@ -1,0 +1,152 @@
+\documentclass[11pt, a4paper]{jobpilot-cv}
+\geometry{left=1.3cm, top=.8cm, right=1.3cm, bottom=1.0cm, footskip=.5cm}
+\usepackage{needspace}
+\makeatletter
+% ATS-friendly text layer: Roboto body, no small caps, no icons, no hyphenation.
+\newfontfamily\atsbody[Path=\@fontdir, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Medium, BoldItalicFont=*-MediumItalic]{Roboto}
+\newfontfamily\atsbodylight[Path=\@fontdir, UprightFont=*-Light, ItalicFont=*-LightItalic, BoldFont=*-Medium, BoldItalicFont=*-MediumItalic]{Roboto}
+\renewcommand*{\bodyfont}{\atsbody}
+\renewcommand*{\bodyfontlight}{\atsbodylight}
+\renewcommand*{\headerpositionstyle}[1]{{\fontsize{8.40pt}{1em}\bodyfont\color{awesome} #1}}
+\renewcommand*{\entrypositionstyle}[1]{{\fontsize{8.40pt}{1em}\bodyfont\color{graytext} #1}}
+\renewcommand*{\entrytitlestyle}[1]{{\fontsize{10.00pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
+\renewcommand*{\descriptionstyle}[1]{{\fontsize{8.60pt}{1em}\bodyfontlight\upshape\color{text} #1}}
+\renewcommand*{\paragraphstyle}{\fontsize{8.60pt}{1em}\bodyfontlight\upshape\color{text}}
+\renewcommand*{\skillsetstyle}[1]{{\fontsize{8.60pt}{1em}\bodyfontlight\color{text} #1}}
+\renewcommand*{\skilltypestyle}[1]{{\fontsize{9.00pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\hypersetup{pdftitle={Alex Example - Senior Backend Engineer - CV}, pdfauthor={Alex Example}, pdfsubject={CV}, pdfkeywords={}}
+\makeatother
+% Skills table with fixed column widths, so long lines wrap instead of running off the page.
+\renewenvironment{cvskills}{\vspace{\acvSectionContentTopSkip}\vspace{-2.0mm}\begin{center}\setlength\tabcolsep{1ex}\setlength{\extrarowheight}{0pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} R{\textwidth * \real{0.21}} L{\textwidth * \real{0.76}}}}{\end{tabular*}\end{center}}
+\renewcommand{\acvSectionTopSkip}{1.2mm}
+\renewcommand{\acvSectionContentTopSkip}{1.5mm}
+\fontdir[FONTDIR/]
+\definecolor{awesome}{HTML}{4F46E5}
+\setbool{acvSectionColorHighlight}{true}
+\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+\renewcommand*{\faMobile}{}
+\renewcommand*{\faEnvelope}{}
+\renewcommand*{\faLinkedinSquare}{}
+\renewcommand*{\faGithubSquare}{}
+\renewcommand*{\faHome}{}
+\renewcommand*{\acvHeaderIconSep}{}
+\name{Alex}{Example}
+\position{Senior Backend Engineer}
+\address{Lisbon, Portugal (UTC+0){\enskip\cdotp\enskip}Remote}
+\mobile{+1 555 0100}
+\email{alex@example.com}
+\linkedin{alex-example}
+\begin{document}
+\makecvheader[C]
+
+\needspace{6\baselineskip}
+\cvsection{Summary}
+
+\begin{cvparagraph}
+Senior Backend Engineer with 10+ years of experience building Go and Kotlin services for logistics, payments, and e-commerce products. Strong background in API design, data modeling, high-throughput messaging, and running services in production on AWS and Kubernetes.
+\end{cvparagraph}
+
+\needspace{6\baselineskip}
+\cvsection{Experience}
+
+\begin{cventries}
+\cventry
+  {Senior Backend Engineer, Platform team}
+  {Parcelwise Ltd. — Logistics SaaS for delivery fleets}
+  {Remote}
+  {Mar 2023 – Present}
+  {
+    \begin{cvitems}
+      \item {Build Go services for shipment tracking and route planning on Kafka, PostgreSQL, and Redis, handling 25k tracking events per second at peak.}
+      \item {Rewrote the nightly route-optimization batch as a streaming pipeline, cutting time-to-plan for large fleets from 40 to 6 minutes.}
+      \item {Designed the public REST and webhook API used by 300+ carrier integrations, with versioning, rate limits, and idempotency keys.}
+      \item {Lead the team's on-call rotation and introduced SLOs, error budgets, and blameless postmortems.}
+    \end{cvitems}
+  }
+
+\cventry
+  {Backend Engineer, Payments Core}
+  {Ledgerly Payments S.A. — Card and payouts processing}
+  {Lisbon, Portugal}
+  {Jun 2020 – Feb 2023}
+  {
+    \begin{cvitems}
+      \item {Developed Kotlin and Go microservices for card authorization and merchant payouts, keeping the payouts API at 99.99\% availability.}
+      \item {Built a double-entry ledger and an automated reconciliation job that reduced manual reconciliation work by 70\%.}
+      \item {Migrated service-to-service traffic from REST to gRPC with mTLS, and moved deployments to Kubernetes with Helm and Argo CD.}
+    \end{cvitems}
+  }
+
+\cventry
+  {Backend Engineer}
+  {Bazaro — Online marketplace for second-hand goods}
+  {Lisbon, Portugal}
+  {Sep 2018 – May 2020}
+  {
+    \begin{cvitems}
+      \item {Reworked listing search on Elasticsearch, lowering p99 search latency from 800 ms to 150 ms.}
+      \item {Built the checkout and order-state services in Kotlin with Spring Boot, PostgreSQL, and RabbitMQ.}
+      \item {Added contract tests and a staging environment per pull request, which halved checkout-related incidents.}
+    \end{cvitems}
+  }
+
+\cventry
+  {Software Engineer, Game Backend}
+  {Pixel Harbor Games — Mobile game studio}
+  {Porto, Portugal}
+  {Jul 2016 – Aug 2018}
+  {
+    \begin{cvitems}
+      \item {Built matchmaking and leaderboard services in Java and Redis for titles with 2M daily active players.}
+      \item {Introduced load testing before live events and autoscaling on AWS, removing launch-day outages.}
+      \item {Maintained the in-game store backend and its integration with app store purchase receipts.}
+    \end{cvitems}
+  }
+
+\cventry
+  {Java Developer}
+  {Northwind Consulting — Software consultancy}
+  {Porto, Portugal}
+  {Oct 2014 – Jun 2016}
+  {
+    \begin{cvitems}
+      \item {Delivered Java backends for retail and insurance clients, from requirements workshops to production releases, and maintained their Oracle and PostgreSQL databases.}
+    \end{cvitems}
+  }
+
+\cventry
+  {Software Engineering Intern}
+  {Example Technical University}
+  {Porto, Portugal}
+  {Feb 2014 – Sep 2014}
+  {
+    \begin{cvitems}
+      \item {Built an internal room-booking web application in Java with a PostgreSQL database, automated its tests, and handed it over to the university IT team.}
+    \end{cvitems}
+  }
+
+\end{cventries}
+
+\needspace{11\baselineskip}
+\cvsection{Skills}
+
+\begin{cvskills}
+\cvskill{Languages}{Go (Golang), Kotlin, Java, SQL}
+\cvskill{Backend}{Microservices, REST, gRPC, Spring Boot, API design}
+\cvskill{Data}{PostgreSQL, Redis, Elasticsearch, DynamoDB}
+\cvskill{Messaging}{Kafka, RabbitMQ, AWS SQS}
+\cvskill{Infrastructure}{AWS, Kubernetes, Docker, Terraform, Helm, Argo CD}
+\cvskill{Observability}{OpenTelemetry, Prometheus, Grafana}
+\cvskill{Practices}{Domain-driven design, TDD, SLOs, code review}
+\end{cvskills}
+
+\needspace{6\baselineskip}
+\cvsection{Education}
+
+\begin{cvparagraph}
+Example Technical University — M.Sc. in Computer Engineering
+\end{cvparagraph}
+
+\end{document}

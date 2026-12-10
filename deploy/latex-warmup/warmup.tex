@@ -1,0 +1,83 @@
+\documentclass[11pt, a4paper]{jobpilot-cv}
+\geometry{left=1.3cm, top=.8cm, right=1.3cm, bottom=1.0cm, footskip=.5cm}
+\usepackage{needspace}
+\makeatletter
+% ATS-friendly text layer: Roboto body, no small caps, no icons, no hyphenation.
+\newfontfamily\atsbody[Path=\@fontdir, UprightFont=*-Regular, ItalicFont=*-Italic, BoldFont=*-Medium, BoldItalicFont=*-MediumItalic]{Roboto}
+\newfontfamily\atsbodylight[Path=\@fontdir, UprightFont=*-Light, ItalicFont=*-LightItalic, BoldFont=*-Medium, BoldItalicFont=*-MediumItalic]{Roboto}
+\renewcommand*{\bodyfont}{\atsbody}
+\renewcommand*{\bodyfontlight}{\atsbodylight}
+\renewcommand*{\headerpositionstyle}[1]{{\fontsize{8.40pt}{1em}\bodyfont\color{awesome} #1}}
+\renewcommand*{\entrypositionstyle}[1]{{\fontsize{8.40pt}{1em}\bodyfont\color{graytext} #1}}
+\renewcommand*{\entrytitlestyle}[1]{{\fontsize{10.00pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
+\renewcommand*{\descriptionstyle}[1]{{\fontsize{8.60pt}{1em}\bodyfontlight\upshape\color{text} #1}}
+\renewcommand*{\paragraphstyle}{\fontsize{8.60pt}{1em}\bodyfontlight\upshape\color{text}}
+\renewcommand*{\skillsetstyle}[1]{{\fontsize{8.60pt}{1em}\bodyfontlight\color{text} #1}}
+\renewcommand*{\skilltypestyle}[1]{{\fontsize{9.00pt}{1em}\bodyfont\bfseries\color{darktext} #1}}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\hypersetup{pdftitle={Warmup}, pdfauthor={Jane Doe}, pdfsubject={CV}, pdfkeywords={}}
+\makeatother
+% Skills table with fixed column widths, so long lines wrap instead of running off the page.
+\renewenvironment{cvskills}{\vspace{\acvSectionContentTopSkip}\vspace{-2.0mm}\begin{center}\setlength\tabcolsep{1ex}\setlength{\extrarowheight}{0pt}\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} R{\textwidth * \real{0.21}} L{\textwidth * \real{0.76}}}}{\end{tabular*}\end{center}}
+\renewcommand{\acvSectionTopSkip}{1.2mm}
+\renewcommand{\acvSectionContentTopSkip}{1.5mm}
+\fontdir[fonts/]
+\definecolor{awesome}{HTML}{4F46E5}
+\setbool{acvSectionColorHighlight}{true}
+\renewcommand{\acvHeaderSocialSep}{\quad\textbar\quad}
+\renewcommand*{\faMobile}{}
+\renewcommand*{\faEnvelope}{}
+\renewcommand*{\faLinkedinSquare}{}
+\renewcommand*{\faGithubSquare}{}
+\renewcommand*{\faHome}{}
+\renewcommand*{\acvHeaderIconSep}{}
+\name{Jane}{Doe}
+\position{Senior Backend Engineer}
+\address{Lisbon, Portugal (UTC+0){\enskip\cdotp\enskip}Remote}
+\mobile{+000 000 00 00 00}
+\email{jane.doe@example.com}
+\linkedin{janedoe}
+\github{janedoe}
+\begin{document}
+\makecvheader[C]
+
+\needspace{6\baselineskip}
+\cvsection{Summary}
+\begin{cvparagraph}
+Placeholder summary — with an en dash – and ümlauts, € and “quotes”. 100\% \& \#1 \_ \$ \{\} \textasciitilde{} \textasciicircum{} \textbackslash{}.
+\end{cvparagraph}
+
+\needspace{6\baselineskip}
+\cvsection{Experience}
+\begin{cventries}
+\cventry
+  {Senior Go Engineer, Platform team}
+  {Example Corp — Example product}
+  {Remote}
+  {Jan 2020 – Present}
+  {
+    \begin{cvitems}
+      \item {Built Go services with \textbf{Kafka}, PostgreSQL and gRPC.}
+      \item {Owned production services: observability, reliability, incident response.}
+    \end{cvitems}
+  }
+\end{cventries}
+
+\needspace{6\baselineskip}
+\cvsection{Skills}
+\begin{cvskills}
+\cvskill{Languages}{Go (Golang), SQL}
+\cvskill{Infrastructure}{Kubernetes, Docker, GCP, AWS, Terraform, CI/CD}
+\end{cvskills}
+
+\cvsection{Education}
+\begin{cventries}
+\cventry{B.Sc. Computer Science}{Example University}{City}{2015 – 2019}{}
+\end{cventries}
+
+\cvsection{Honors}
+\begin{cvhonors}
+\cvhonor{Award}{Example}{City}{2020}
+\end{cvhonors}
+\end{document}

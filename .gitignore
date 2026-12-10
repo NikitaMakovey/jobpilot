@@ -1,0 +1,17 @@
+# Personal data and secrets: never commit. Each user keeps their own copies locally.
+.env
+.env.*
+!.env.example
+*creds*.env
+local.mk
+resources/private/
+config/search.json
+data/
+backups/
+
+# Build output and caches
+bin/
+.cache/
+*.pdf
+!docs/**/*.pdf
+.DS_Store

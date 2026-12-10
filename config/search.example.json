@@ -1,0 +1,12 @@
+{
+  "_comment": "Hirify search criteria (template). Copy to config/search.json (gitignored) or run `make setup`. filters = Hirify vacancy filter query params (get the current guide with `npx -y hirify-cli filter guide` or GET https://api.hirify.me/api/agent/filters/guide; check a draft with POST /api/agent/filters/preview). feed_id: optional id of the saved Hirify feed these filters came from, informational only (null = none). Periods: day|three_days|week|month.",
+  "feed_id": null,
+  "filters": {
+    "specializations": "backend_dev",
+    "skills": "go",
+    "excluded_grade": "trainee,junior"
+  },
+  "periodic_period": "day",
+  "init_period": "month",
+  "init_lookback_days": 14
+}

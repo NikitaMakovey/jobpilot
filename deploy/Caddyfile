@@ -1,0 +1,29 @@
+# HTTPS reverse proxy for the jobpilot web service (compose profile "https").
+# CADDY_DOMAIN = host part of PUBLIC_BASE_URL, e.g. jobs.example.com (DNS A/AAAA record -> server IP).
+# Caddy obtains and renews Let's Encrypt certificates automatically (ports 80 and 443 must be open).
+{$CADDY_DOMAIN} {
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+
+	# Only the public CV links, the admin queue (basic auth in the app) and health are exposed.
+	@app path /cv/* /queue /queue/* /healthz /
+	handle @app {
+		reverse_proxy web:8080
+	}
+	handle {
+		respond 404
+	}
+
+	log {
+		output stdout
+		format json
+	}
+}
+
+# Without Docker (Caddy installed on the host), replace `web:8080` with `127.0.0.1:8080`.

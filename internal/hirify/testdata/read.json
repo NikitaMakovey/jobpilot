@@ -1,0 +1,108 @@
+{
+  "ok": true,
+  "data": {
+    "vacancy_id": 900003,
+    "id": 900003,
+    "title": "Senior Go Developer (Smart Greenhouses)",
+    "original_title": "Senior Go Developer",
+    "slug": "900003-senior-go-developer-smart-greenhouses",
+    "url": "https://hirify.me/jobs/900003-senior-go-developer-smart-greenhouses?utm_source=agent-api",
+    "company": "Acme Robotics",
+    "company_masked": false,
+    "remote_type": "global",
+    "work_format": [
+      "remote"
+    ],
+    "work_type": "fulltime",
+    "employee_type": [
+      "employment"
+    ],
+    "english_level": "c1",
+    "vacancy_language": "en",
+    "verified": false,
+    "can_apply_directly": false,
+    "created_at": "2026-12-09T11:33:22.000000Z",
+    "updated_at": "2026-12-09T11:33:22.000000Z",
+    "salary": null,
+    "specializations": [
+      {
+        "code": "backend_dev",
+        "name": "Бэкенд",
+        "name_en": "Backend"
+      }
+    ],
+    "grades": [
+      "senior"
+    ],
+    "skills": [
+      "grpc",
+      "go",
+      "kafka",
+      "docker",
+      "rest api",
+      "aws",
+      "mqtt",
+      "iot",
+      "oauth",
+      "backend development",
+      "timescaledb"
+    ],
+    "regions": [],
+    "cities": [],
+    "macroregion": null,
+    "description": "Location: Remote\n\nAbout us\n\nAcme Robotics is a fictional company that builds autonomous climate controllers for commercial greenhouses.\n\nWhat you will do\n\n- Build and run Go services that collect telemetry from thousands of greenhouse sensors.\n\n- Design gRPC and REST APIs for the operator dashboard and the field devices.\n\n- Process sensor events with Kafka and MQTT.\n\n- Ship services as Docker images to AWS.\n\nRequirements\n\n- 5+ years of backend development, 3+ of them in Go.\n\n- Experience with event streaming and time-series data.\n\n- Fluent English skills.\n\nNice to have\n\n- Embedded or IoT background.\n\nBenefits\n\n- Fully remote, flexible hours.\n\n- Yearly team trip.",
+    "description_format": "text",
+    "application_instructions": null,
+    "salary_stats": {
+      "vacancy_id": 900003,
+      "vacancy_salary_usd": null,
+      "vacancy_salary_comparable_usd": null,
+      "vacancy_salary_annualized": false,
+      "vacancy_market": "international",
+      "display_currency": null,
+      "vacancy_salary": null,
+      "primary": {
+        "market": "international",
+        "period": "year",
+        "median_usd": 150000,
+        "p25_usd": 110000,
+        "p75_usd": 180000,
+        "sample_size": 25,
+        "sufficient": true,
+        "currency": null,
+        "median": null,
+        "p25": null,
+        "p75": null
+      },
+      "secondary": {
+        "market": "cis",
+        "period": "month",
+        "median_usd": 5000,
+        "p25_usd": 4000,
+        "p75_usd": 6000,
+        "sample_size": 30,
+        "sufficient": true
+      },
+      "comparison": null,
+      "comparison_version": 2,
+      "comparison_reason": "not_comparable",
+      "vacancy_salary_range_comparable_usd": null
+    },
+    "hidden": false,
+    "hidden_reason": null,
+    "has_applied": false,
+    "application_id": null,
+    "in_tracker": false,
+    "tracker_id": null
+  },
+  "meta": {
+    "charged": true,
+    "quota": {
+      "action": "vacancy_opens",
+      "limit": 1000,
+      "used": 1,
+      "remaining": 999,
+      "used_by_agent": 1
+    }
+  }
+}

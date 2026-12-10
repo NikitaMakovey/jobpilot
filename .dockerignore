@@ -1,0 +1,25 @@
+# Never send secrets or personal data into the build context.
+.env
+.env.*
+!.env.example
+*creds*.env
+local.mk
+resources/
+config/*.json
+!config/search.example.json
+*.pdf
+data/
+backups/
+bin/
+.cache/
+.git/
+.github/
+.idea/
+.vscode/
+**/*.test
+**/*.out
+**/.DS_Store
+docker-compose*.yml
+Makefile
+README.md
+docs/
