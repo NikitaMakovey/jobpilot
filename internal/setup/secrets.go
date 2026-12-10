@@ -4,6 +4,7 @@ import (
 	"crypto/rand"
 	"encoding/hex"
 	"net/url"
+	"regexp"
 	"strings"
 )
 
@@ -65,11 +66,29 @@ func Display(key, value string) string {
 	if value == "" {
 		return "(пусто)"
 	}
-	if secretKeys[key] {
+	if secretKeys[key] || LooksSecret(value) {
 		return Mask(value)
 	}
 	if strings.Contains(value, "://") {
 		return MaskURL(value)
+	}
+	return value
+}
+
+// secretShapeRe matches values shaped like credentials: Telegram bot tokens, sk-... API keys,
+// and long unbroken token-like strings (letters, digits, '_' or '-').
+var secretShapeRe = regexp.MustCompile(`(^[0-9]{5,}:[A-Za-z0-9_-]{20,}$)|(^sk-[A-Za-z0-9_-]{8,})|(^[A-Za-z0-9_-]{32,}$)`)
+
+// LooksSecret reports values that look like a credential even under a non-secret key (for
+// example a bot token pasted into TELEGRAM_CHAT_ID), so they are masked in every output.
+func LooksSecret(value string) bool {
+	return secretShapeRe.MatchString(strings.TrimSpace(value))
+}
+
+// SafeValue masks value if it looks like a credential, otherwise returns it unchanged.
+func SafeValue(value string) string {
+	if LooksSecret(value) {
+		return Mask(value)
 	}
 	return value
 }

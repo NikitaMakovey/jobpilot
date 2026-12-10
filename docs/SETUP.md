@@ -352,7 +352,7 @@ make logs      # логи (S=syncer — один сервис)
 Текущее состояние — `/budget` в боте и `make check` (тариф, срок, лимиты). 401 — ключ отозван или истёк: новый ключ, `make setup ARGS="-only hirify"`.
 
 **Все вакансии получают низкую оценку / приходит не то.**
-Дополните `profile.md` (роли, грейд, дилбрейкеры) и `master_cv.md` (стек), затем `docker compose restart matcher cveditor`
+Дополните `profile.md` (роли, грейд, дилбрейкеры) и `master_cv.md` (стек), затем `docker compose restart matcher cveditor` (на сервере — `make deploy`, он перезапускает их сам)
 (на сервере `make deploy`). Порог — `MATCH_THRESHOLD`. Слишком широкий поиск — сузьте ленту (шаг 3).
 
 **`make setup` без Go долго стартует.**

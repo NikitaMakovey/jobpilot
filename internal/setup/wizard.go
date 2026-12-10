@@ -686,7 +686,7 @@ func (s *Session) ensureGenerated() error {
 			return err
 		}
 		s.env.Set("ADMIN_PASSWORD", pw)
-		s.printf("🔑 ADMIN_PASSWORD сгенерирован (%s). Посмотреть: grep ADMIN_PASSWORD %s\n", Mask(pw), s.envName())
+		s.printf("🔑 ADMIN_PASSWORD сгенерирован (%s). Посмотреть — только в своём терминале, не в чате с ассистентом: grep ADMIN_PASSWORD %s\n", Mask(pw), s.envName())
 	} else {
 		s.printf("ADMIN_PASSWORD уже задан (%s) — оставляю.\n", Mask(ap))
 	}

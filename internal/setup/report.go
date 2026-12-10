@@ -368,7 +368,7 @@ func PrintItems(w io.Writer, items []Item) bool {
 		if it.Status == StatusFail {
 			ok = false
 		}
-		v := it.Value
+		v := SafeValue(it.Value)
 		if r := []rune(v); len(r) > 48 {
 			v = string(r[:47]) + "…"
 		}

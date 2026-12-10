@@ -236,13 +236,17 @@ deploy: ## upload code + ENV_FILE (as .env, 600) + resources/private + config/se
 	  ./ $(SSH_TARGET):$(REMOTE_DIR)/
 	@# rsync -a keeps the local modes (.env is 600 from the start); final modes are set over ssh
 	@# because macOS ships openrsync without --chmod.
+	@# syncer/matcher/cveditor read search.json, master_cv.md and profile.md only at start-up, and the
+	@# bind-mounted files changing does not recreate containers, so they are restarted on every deploy.
 	chmod 600 "$(strip $(ENV_FILE))"
 	rsync -az --delete $(RES)/ $(SSH_TARGET):$(REMOTE_DIR)/$(RES)/
 	rsync -az config/search.json $(SSH_TARGET):$(REMOTE_DIR)/config/search.json
 	rsync -az "$(strip $(ENV_FILE))" $(SSH_TARGET):$(REMOTE_DIR)/.env
 	ssh $(SSH_TARGET) 'set -e; chmod 700 $(REMOTE_DIR); cd $(REMOTE_DIR); chmod 600 .env; \
 	  chmod -R u=rwX,go=rX $(RES) config; \
-	  docker compose up -d --build --remove-orphans; docker compose ps'
+	  docker compose up -d --build --remove-orphans; \
+	  docker compose restart syncer matcher cveditor; \
+	  docker compose ps -a'
 
 .PHONY: deploy-logs
 deploy-logs: ## follow logs on the server (S=service)

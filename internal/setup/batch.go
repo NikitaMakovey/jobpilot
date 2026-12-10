@@ -92,7 +92,7 @@ func (s *Session) Batch(ctx context.Context, r io.Reader, source string) (bool, 
 			if host, err := parseDomain(pub); err == nil {
 				pub = "https://" + host
 				s.env.Set("PUBLIC_BASE_URL", pub)
-				s.printf("PUBLIC_BASE_URL без схемы — записываю %s\n", pub)
+				s.printf("PUBLIC_BASE_URL без схемы — записываю %s\n", SafeValue(pub))
 			}
 		}
 		if u, err := url.Parse(pub); err == nil && u.Hostname() != "" && !isLocalHost(u.Hostname()) {
@@ -116,7 +116,7 @@ func (s *Session) Batch(ctx context.Context, r io.Reader, source string) (bool, 
 	}
 	if tz := s.env.Value("USER_TIMEZONE"); tz != "" {
 		if err := checkTimezone(tz); err != nil {
-			s.printf("⚠️  USER_TIMEZONE=%s: %v — ставлю пояс компьютера.\n", tz, err)
+			s.printf("⚠️  USER_TIMEZONE=%s: %v — ставлю пояс компьютера.\n", SafeValue(tz), err)
 			s.env.Set("USER_TIMEZONE", "")
 		}
 	}
