@@ -4,7 +4,7 @@ go 1.26.5
 
 require (
 	github.com/anthropics/anthropic-sdk-go v1.84.0
-	github.com/go-telegram/bot v1.31.1
+	github.com/go-telegram/bot v1.32.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/ledongthuc/pdf v0.0.0-20261209143936-5d80f2d4399e
 	golang.org/x/time v0.16.0
